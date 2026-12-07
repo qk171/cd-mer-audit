@@ -1,0 +1,11 @@
+model,uar_pct,uf1_pct,source_arm
+ViT-S/14 frozen patch differences,48.71,48.47,Rev3 H1
+MROI-Pyr-S scratch,50.28,50.78,28-pixel scratch control D2
+StepFlow-9F (adjacent frames),60.58,59.82,Temporal pairing T_step
+SymFlow-Base + region attention,64.80,63.81,H2_A
+SymFlow-Base + residual SE,66.84,65.31,H2_B
+SymFlow-Base,66.91,65.71,Rev3 H2
+SymFlow-Base + macro-AU,67.05,65.50,Rev3 H3
+MROI-Pyr-S + macro-AU,68.48,68.19,28-pixel macro control D4
+RefFlow-9F (onset reference),68.54,66.63,Temporal pairing T_ref
+SymFlow-3F,68.96,67.61,H2_C

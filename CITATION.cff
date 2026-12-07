@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "Cite the manuscript and identify the code by the Git commit or the SHA-256 of the reviewer archive you used."
+title: "Checkpoint Selection and Optical Flow Preprocessing in Cross-Subject and Cross-Database Micro-Expression Recognition: Research Companion"
+type: software
+repository-code: "https://github.com/qk171/cd-mer-audit"
+authors:
+  - family-names: Cao
+    given-names: Zhenwei
+  - family-names: Lu
+    given-names: Yonghua
+  - family-names: Xiao
+    given-names: Tianxing
+  - family-names: Di
+    given-names: Xinyu
+  - family-names: Zhou
+    given-names: Weiguo
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Checkpoint Selection and Optical Flow Preprocessing in Cross-Subject and Cross-Database Micro-Expression Recognition"
+  authors:
+    - family-names: Cao
+      given-names: Zhenwei
+    - family-names: Lu
+      given-names: Yonghua
+    - family-names: Xiao
+      given-names: Tianxing
+    - family-names: Di
+      given-names: Xinyu
+    - family-names: Zhou
+      given-names: Weiguo

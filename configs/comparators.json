@@ -1,0 +1,100 @@
+{
+  "common": {
+    "epochs": 100,
+    "batch_size": 64,
+    "checkpoint_rule": "uniform average of all floating state_dict entries in epochs 91 through 100; integer buffers from epoch 100; no BN recomputation",
+    "scheduler": "CosineAnnealingLR",
+    "T_max": 100,
+    "loss": "unweighted cross-entropy except FeatRef",
+    "source_draws_per_epoch": "source partition size; replacement throughout",
+    "composite_audit_seeds": [
+      2031,
+      2032,
+      2033
+    ],
+    "lodo_mmew_seeds": [
+      2031,
+      2032,
+      2033,
+      2034,
+      2035
+    ],
+    "reflection_probability": 0.5,
+    "init_seed": "same as fold seed",
+    "sampling_seed_offset": 10000,
+    "reflection_seed_offset": 1000003,
+    "cuda_precision": "bfloat16 autocast, TF32 enabled, no GradScaler",
+    "classes": [
+      "negative",
+      "positive",
+      "surprise"
+    ]
+  },
+  "models": {
+    "htnet": {
+      "repository": "wangzhifengharrison/HTNet",
+      "commit": "91cf4bda0a2db50d638d46c04c5d7cf3b602d446",
+      "module": "Model.py",
+      "module_sha256_lf": "43efe38aa81f25b34f55eddee9abe941c07f1400c1ef93a325d76d9bf0e6d024",
+      "input_chw": [
+        3,
+        28,
+        28
+      ],
+      "optimizer": "Adam",
+      "lr": 5e-05,
+      "eta_min": 5e-06,
+      "weight_decay": 0,
+      "parameters": 139582982
+    },
+    "amnet_of": {
+      "repository": "yilin-succeed/amnet-jcrq2",
+      "commit": "e43af869690d534346aaf4c711a6c639b815f8e6",
+      "module": "CA_block.py",
+      "module_sha256_lf": "fc3188d4d9a70a34b673961913f9e24dcfe3b01d475bbd3ac3822cffd2cd3a59",
+      "input_chw": [
+        2,
+        112,
+        112
+      ],
+      "optimizer": "AdamW",
+      "lr": 0.0003,
+      "eta_min": 3e-05,
+      "weight_decay": 0.01,
+      "parameters": 2602531
+    },
+    "dvaw_mc": {
+      "repository": "cszyzhang/DVAW",
+      "commit": "9e5e5a20d3e907e46981d2b6889acb63347fd07f",
+      "module": "model/motion_classifier.py",
+      "module_sha256_lf": "aa8fdc6b45c22fd33ebb89cd788508309bda85d8d7395d44b51d724e803d61ec",
+      "input_chw": [
+        3,
+        28,
+        28
+      ],
+      "optimizer": "Adam",
+      "lr": 0.001,
+      "eta_min": 0.0001,
+      "weight_decay": 0,
+      "parameters": 907
+    },
+    "featref": {
+      "repository": null,
+      "commit": null,
+      "module": null,
+      "module_sha256_lf": null,
+      "input_chw": [
+        3,
+        28,
+        28
+      ],
+      "optimizer": "Adam",
+      "lr": 0.0003,
+      "eta_min": 3e-05,
+      "weight_decay": 0,
+      "parameters": 10344742,
+      "loss": "cross_entropy + 0.85 * binary_cross_entropy_with_logits(proposal_logits, one_hot_classes)"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+-r requirements-figures.txt
+torch>=2.1
+torchvision>=0.16
+opencv-contrib-python>=4.8

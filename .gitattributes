@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# Preserve exact archived bytes, including CSV line endings.
+*.npy binary
+results/**/*.csv -text !eol
+results/*.csv -text !eol

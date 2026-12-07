@@ -1,0 +1,29 @@
+# Evaluation protocol and prior data exposure
+
+The original study froze configurations locally and hashed predictions before unified scoring. These were internal records, not a public preregistration. A public file digest lets the reader check bytes; it does not prove when a file first existed.
+
+| Stage | Data and seeds | Interpretation |
+| --- | --- | --- |
+| 28-pixel pyramid factorial | CASME II, SAMM, SMIC-HS and external MMEW; 2026–2030 | All four micro-expression corpora had prior project-level exposure. |
+| 112-pixel design comparisons | CASME II versus SMIC-HS, both directions; 309 events; 2026–2028 | No SAMM or MMEW recognition score was used to compare designs in this stage. |
+| First confirmation batch | Three-core-corpus LODO and external MMEW; 2031–2035 | The registered comparison included five models: MROI-Pyr-L, MROI-Pyr-S (Signed), MROI-Pyr-S (+Macro), SymFlow-3F and RefFlow-9F. The compact models also had five-seed blind Composite LOSO. These seed values had not been used in exploratory tuning. |
+| Additional CNN controls | Same protocols and seed values | ResNet-18 (Flow) and Shallow-3S were added after the original comparison, using fixed terminal rules. |
+| Additional published comparators | Same protocols and seed values | HTNet, FeatRef, AMNet-OF and DVAW-MC were re-executed later. Their configurations and terminal rules were set for their own runs. The eleven rows share folds and seed identifiers, but were not jointly registered, trained or sealed in a single batch. The earlier corpus results were already known to the project. |
+| Matched-trajectory audit | Composite: 68 held-out participants, 442 events | Six models use 2031–2033; the large pyramid uses 2031 only. The per-participant best epoch uses that participant's labels and is a retrospective per-subject peak (maximizing each held-out subject's correct-event count, which does not necessarily maximize pooled UAR or UF1). |
+
+## Training and scoring
+
+The terminal weight averages cover epochs **51–60 of 60** for the compact and CNN baselines, **181–200 of 200** for the pyramids, and **91–100 of 100** for the four re-executed published architectures/components. The first window is the final ten epochs, not ten percent. The public trainer implements the compact schedule. Target labels do not control stopping or the learning rate. Only the later retrospective audit selects epochs using target labels.
+
+Each LODO seed gives equal weight to CASME II, SAMM and SMIC-HS. MMEW is a single external target. Composite uses the confusion matrix pooled across all held-out subjects; a subject is identified within their corpus. The paired seed intervals and whole-subject bootstrap intervals address different sources of uncertainty. Intervals are unadjusted for multiple comparisons. See [the results guide](RESULTS.md) for the historical contrast families and exceptions.
+
+The original macro-AU arms excluded donors from a held-out institution: CAS(ME)² for held-out CASME II, and SAMM-LV for held-out SAMM. Both donor pools could be used for SMIC-HS or MMEW. Those arms and their donor records are not part of the public trainer.
+
+## Implementation details for interpreting the paper
+
+- Under the old alignment, the median proportion of the canvas covered by native pixels was 49.08% in SMIC-HS (minimum 40.69%), versus 100% in CASME II (minimum 92.82%). With the revised template, median native-pixel coverage in SMIC-HS reached 89.90% before masking. The fixed 224-by-224 mask contains 38,733 of 50,176 pixels (77.19%); its 112-by-112 mask contains 9,004 of 12,544 pixels (71.78%). The first percentages use per-event footprints on the old chart, whereas 77.19% is the area of a shared mask on the revised chart.
+- The fixed mask was defined before the compact confirmation and was not re-estimated separately from each fold's source corpora. Its construction used geometric information from two core corpora which later served as held-out targets (CASME II and SMIC-HS); no recognition labels were needed to define this mask. Source-only fitting here refers to parameter updates and checkpoint selection, not to zero prior access to all target geometry.
+- The released 224-pixel common mask comes from geometry in CASME II, SMIC-HS, CAS(ME)² macro and SAMM-LV macro. In extraction it is intersected with the valid native-image footprint before resizing grayscale frames and estimating TV-L1 flow. An eroded, event-specific face region defines the median for centering horizontal and vertical motion. The symmetric 112-pixel mask (9,004 active pixels) is applied to encoded channels. These are distinct operations.
+- The registered 53,308,937-parameter small pyramid uses stage depths (1, 1, 1) and the same two linear layers (3,072 → 2,048 → 3) as the 276,590,089-parameter large pyramid, which uses (3, 3, 9). The 28-pixel multi-ROI pyramid baseline (Zhang et al., ICCV 2025) and its signed-input or macro-pretrained training recipes are not bundled in this release.
+- Two of 133 SAMM events had out-of-range tabulated apex indices. The historical keyframe evaluation used fixed in-range fallback indices established before scoring. The public extractor requires the supplied in-range apex for SymFlow-3F. It does not infer one, silently clamp it or drop events. RefFlow-9F never needs the apex.
+- On SAMM, the legacy 28-pixel pyramid runs used historical Farnebäck auto-estimated apex frames on all 133 events, whereas SymFlow-3F and the 112-pixel keyframe track used 131 official manual annotations plus the 2 prespecified fallbacks; the two tracks selected the exact same SAMM frame on only 9/133 events (7/131 annotated events and both fallbacks). SAMM score differences between the 28-pixel pyramids and 112-pixel keyframe models therefore reflect both architectural and keyframe-selection differences.

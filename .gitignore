@@ -1,0 +1,43 @@
+# Python and development tools
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Keep licensed inputs, labels, derived features and run outputs private.
+/data/
+/private/
+/runs/
+/reports/
+/outputs/
+/figures_reproduced/
+# Aggregate CSVs in results/ are the only CSVs distributed with this companion.
+*.csv
+!/results/*.csv
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+!/masks/common_support_224.npy
+!/masks/SYM112.npy
+*.mp4
+*.avi
+*.mov
+*.jpg
+*.jpeg
+*.bmp
+*.png
+.env
+.env.*

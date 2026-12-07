@@ -1,0 +1,4 @@
+model,trainable_parameters,seed,events,subjects,blind_window_uar,blind_window_uf1,unaveraged_final_uar,unaveraged_final_uf1,per_subject_peak_uar,per_subject_peak_uf1,gap_uar_pp,gap_uf1_pp,subj_boot95_uar_low,subj_boot95_uar_high,subj_boot95_uf1_low,subj_boot95_uf1_high,perfect_100pct_peak_folds
+MROI-Pyr-L,276590089,2031,442,68,67.37,67.26,67.37,67.26,86.55,86.35,19.18,19.09,14.83,24.23,15.24,23.86,49
+SymFlow-3F,93587,2031,442,68,66.97,67.42,67.37,67.8,84.46,83.25,17.48,15.83,13.49,21.92,12.53,19.8,48
+RefFlow-9F,89811,2031,442,68,67.05,66.99,66.25,66.4,84.29,82.0,17.24,15.01,13.68,20.96,11.96,18.57,42
